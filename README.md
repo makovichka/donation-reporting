@@ -2,13 +2,15 @@
 
 I built dashboards for a charitable foundation to track donations through restaurant kiosks and in-app round-ups. I also used the reporting to identify gaps in restaurant transfers. This case study recreates that analysis in SQL and Python using synthetic data.
 
+In the synthetic kiosk data, the average donation rose from RUB 27.59 in January to RUB 32.40 in September, while donations per 1,000 orders fell from 12.54 to 12.04.
+
 ## Kiosks
 
-The monthly view shows amounts collected, donation count, average donation and donations per 1,000 kiosk orders. I use the last two metrics together because a higher average donation can coexist with fewer orders generating donations. The restaurant ranking has a minimum of 50,000 kiosk orders when sorted by conversion.
+The monthly view shows amounts collected, donation count, average donation and donations per 1,000 kiosk orders. The restaurant ranking has a minimum of 50,000 kiosk orders when sorted by conversion.
 
 ![Monthly kiosk donation value, count, conversion and average donation](reports/kiosks.png)
 
-The same view includes a list of transfers to review. SQL aggregates kiosk donations and receipts separately by restaurant and collection month, then checks the balance as of a selected date. This keeps split transfers from inflating the amount collected. A transfer is due on the 15th of the following month.
+The [report](reports/findings.md#transfers-to-review) lists missing and partial transfers by restaurant and collection month. SQL aggregates kiosk donations and receipts separately before checking the outstanding balance as of a selected date. This keeps split transfers from inflating the amount collected. A transfer is due on the 15th of the following month.
 
 ## App round-ups
 
